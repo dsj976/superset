@@ -124,7 +124,7 @@ PDF_COMPRESSION_LEVEL: Literal["NONE", "FAST", "MEDIUM", "SLOW"] = "MEDIUM"
 
 def _try_json_readversion(filepath: str) -> str | None:
     try:
-        with open(filepath) as f:
+        with open(filepath, encoding="utf-8") as f:
             return json.load(f).get("version")
     except Exception:  # pylint: disable=broad-except
         return None
@@ -132,7 +132,7 @@ def _try_json_readversion(filepath: str) -> str | None:
 
 def _try_json_readsha(filepath: str, length: int) -> str | None:
     try:
-        with open(filepath) as f:
+        with open(filepath, encoding="utf-8") as f:
             return json.load(f).get("GIT_SHA")[:length]
     except Exception:  # pylint: disable=broad-except
         return None
