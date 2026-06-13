@@ -553,7 +553,7 @@ def markdown(raw: str, markup_wrap: bool | None = False) -> str:
     # nh3 preserves supported link attributes and enforces a safe rel value.
     safe = nh3.clean(safe, tags=safe_markdown_tags, attributes=safe_markdown_attrs)
     if markup_wrap:
-        safe = Markup(safe)
+        safe = Markup(safe)  # noqa: S704
     return safe
 
 
@@ -632,7 +632,7 @@ def sanitize_url(url: str) -> str:
 
 
 def readfile(file_path: str) -> str | None:
-    with open(file_path) as f:
+    with open(file_path, encoding="utf-8") as f:
         content = f.read()
     return content
 
@@ -1565,7 +1565,7 @@ def create_ssl_cert_file(certificate: str) -> str:
     if not os.path.exists(path):
         # Validate certificate prior to persisting to temporary directory
         parse_ssl_cert(certificate)
-        with open(path, "w") as cert_file:
+        with open(path, "w", encoding="utf-8") as cert_file:
             cert_file.write(certificate)
     return path
 

@@ -45,7 +45,7 @@ def get_dataset_config_from_yaml(example_dir: Path) -> Dict[str, Optional[str]]:
     dataset_yaml = example_dir / "dataset.yaml"
     if dataset_yaml.exists():
         try:
-            with open(dataset_yaml) as f:
+            with open(dataset_yaml, encoding="utf-8") as f:
                 config = yaml.safe_load(f)
                 result["table_name"] = config.get("table_name")
                 result["data_file"] = config.get("data_file")
@@ -80,7 +80,7 @@ def _get_multi_dataset_config(
         return result
 
     try:
-        with open(datasets_yaml) as f:
+        with open(datasets_yaml, encoding="utf-8") as f:
             yaml_config = yaml.safe_load(f)
             result["table_name"] = yaml_config.get("table_name") or dataset_name
             result["uuid"] = yaml_config.get("uuid")
