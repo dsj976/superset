@@ -114,7 +114,7 @@ class UIManifestProcessor:
 
     def parse_manifest_json(self) -> None:
         try:
-            with open(self.manifest_file) as f:
+            with open(self.manifest_file, encoding="utf-8") as f:
                 # the manifest includes non-entry files we only need entries in
                 # templates
                 full_manifest = json.load(f)
