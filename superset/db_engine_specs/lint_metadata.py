@@ -240,7 +240,7 @@ def get_all_engine_specs_ast() -> list[dict[str, Any]]:  # noqa: C901
 
         filepath = os.path.join(db_engine_specs_dir, filename)
         try:
-            with open(filepath) as f:
+            with open(filepath, encoding="utf-8") as f:
                 content = f.read()
 
             tree = ast.parse(content)
@@ -673,7 +673,7 @@ def main() -> int:
     # Write to file or stdout
     if output_text:
         if args.output:
-            with open(args.output, "w") as f:
+            with open(args.output, "w", encoding="utf-8") as f:
                 f.write(output_text)
             print(f"Report written to {args.output}", file=sys.stderr)
         else:
