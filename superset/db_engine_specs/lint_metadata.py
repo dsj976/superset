@@ -240,7 +240,7 @@ def get_all_engine_specs_ast() -> list[dict[str, Any]]:  # noqa: C901
 
         filepath = os.path.join(db_engine_specs_dir, filename)
         try:
-            with open(filepath) as f:
+            with open(filepath, encoding="utf-8") as f:
                 content = f.read()
 
             tree = ast.parse(content)
@@ -454,7 +454,7 @@ def print_report(reports: list[MetadataReport], verbose: bool = False) -> None: 
     print("=" * 60)
 
     all_fields = {**REQUIRED_FIELDS, **RECOMMENDED_FIELDS, **OPTIONAL_FIELDS}
-    field_counts: dict[str, int] = {f: 0 for f in all_fields}
+    field_counts: dict[str, int] = dict.fromkeys(all_fields, 0)
 
     for r in reports:
         for field in r.present_fields:
@@ -673,7 +673,7 @@ def main() -> int:
     # Write to file or stdout
     if output_text:
         if args.output:
-            with open(args.output, "w") as f:
+            with open(args.output, "w", encoding="utf-8") as f:
                 f.write(output_text)
             print(f"Report written to {args.output}", file=sys.stderr)
         else:
