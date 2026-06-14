@@ -787,7 +787,7 @@ def generate_yaml_docs(output_dir: str | None = None) -> dict[str, dict[str, Any
             # Create a safe filename
             safe_name = name.lower().replace(" ", "-").replace(".", "")
             filepath = os.path.join(output_dir, f"{safe_name}.yaml")
-            with open(filepath, "w") as f:
+            with open(filepath, "w", encoding="utf-8") as f:
                 yaml.dump(
                     {name: data},
                     f,
@@ -798,7 +798,7 @@ def generate_yaml_docs(output_dir: str | None = None) -> dict[str, dict[str, Any
 
         # Also write a combined index file
         index_filepath = os.path.join(output_dir, "_index.yaml")
-        with open(index_filepath, "w") as f:
+        with open(index_filepath, "w", encoding="utf-8") as f:
             yaml.dump(
                 all_docs,
                 f,
