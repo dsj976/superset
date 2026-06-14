@@ -19,8 +19,9 @@ import logging
 import secrets
 import time
 from collections import defaultdict
+from collections.abc import Awaitable, Sequence
 from contextvars import ContextVar
-from typing import Any, Awaitable, Callable, Dict, Protocol, Sequence
+from typing import Any, Callable, Protocol
 
 import mcp.types as mt
 from fastmcp.exceptions import ToolError
@@ -704,7 +705,7 @@ class InMemoryRateLimiter:
 
     def __init__(self) -> None:
         # Structure: {key: [(timestamp, count), ...]}
-        self._requests: Dict[str, list[tuple[float, int]]] = defaultdict(list)
+        self._requests: dict[str, list[tuple[float, int]]] = defaultdict(list)
         self._cleanup_interval = 300  # Clean up every 5 minutes
         self._last_cleanup = time.time()
 
@@ -818,7 +819,7 @@ class RedisRateLimiter:
     ) -> tuple[bool, dict[str, Any]]:
         """Check if request should be rate limited using Redis sliding window."""
         current_time = time.time()
-        full_key = "%s%s" % (self._prefix, key)
+        full_key = "{}{}".format(self._prefix, key)
 
         try:
             # Use Redis sorted set for sliding window
