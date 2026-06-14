@@ -94,7 +94,7 @@ def update_api_docs() -> None:
             version_found = True
     if version_found:
         click.secho("Generating openapi.json", fg="green")
-        with open(openapi_json, "w") as outfile:
+        with open(openapi_json, "w", encoding="utf-8") as outfile:
             json.dump(api_spec.to_dict(), outfile, sort_keys=True, indent=2)
             outfile.write("\n")
     else:

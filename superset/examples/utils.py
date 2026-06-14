@@ -253,7 +253,7 @@ def load_configs_from_directory(
         if path_name.is_dir():
             queue.extend(path_name.glob("*"))
         elif path_name.suffix.lower() in YAML_EXTENSIONS:
-            with open(path_name) as fp:
+            with open(path_name, encoding="utf-8") as fp:
                 contents[str(path_name.relative_to(root))] = fp.read()
 
     # removing "type" from the metadata allows us to import any exported model
