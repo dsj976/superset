@@ -23,7 +23,7 @@ chart configuration.
 """
 
 import logging
-from typing import Any, Dict
+from typing import Any
 
 from fastmcp import Context
 from superset_core.mcp.decorators import tool, ToolAnnotations
@@ -55,7 +55,7 @@ logger = logging.getLogger(__name__)
 )
 async def generate_explore_link(
     request: GenerateExploreLinkRequest, ctx: Context
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Generate explore URL for interactive visualization.
 
     PREFERRED TOOL for most visualization requests.
@@ -130,7 +130,7 @@ async def generate_explore_link(
 
             if not dataset:
                 await ctx.warning(
-                    "Dataset not found: dataset_id=%s" % (request.dataset_id,)
+                    "Dataset not found: dataset_id={}".format(request.dataset_id)
                 )
                 return {
                     "url": "",
@@ -149,7 +149,7 @@ async def generate_explore_link(
                     request.dataset_id,
                 )
                 await ctx.warning(
-                    "Dataset access denied: dataset_id=%s" % (request.dataset_id,)
+                    "Dataset access denied: dataset_id={}".format(request.dataset_id)
                 )
                 return {
                     "url": "",
@@ -173,7 +173,9 @@ async def generate_explore_link(
                 f"{base_url}/explore/?datasource_type=table&datasource_id={dataset.id}"
             )
             await ctx.info(
-                "Default explore link generated: dataset_id=%s" % (request.dataset_id,)
+                "Default explore link generated: dataset_id={}".format(
+                    request.dataset_id
+                )
             )
             return {
                 "url": default_url,
@@ -232,9 +234,9 @@ async def generate_explore_link(
             )
         if not compile_result.success:
             await ctx.warning(
-                "Explore link validation failed: error=%s" % (compile_result.error,)
+                "Explore link validation failed: error={}".format(compile_result.error)
             )
-            error_payload: Dict[str, Any]
+            error_payload: dict[str, Any]
             if compile_result.error_obj is not None:
                 error_payload = compile_result.error_obj.model_dump()
             else:
