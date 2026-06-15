@@ -442,6 +442,7 @@ class GSheetsEngineSpec(ShillelaghEngineSpec):
         response = session.post(
             url,
             json=body,
+            timeout=60,
             **kwargs,
         )
 
